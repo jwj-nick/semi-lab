@@ -35,6 +35,17 @@ function waitFor(test, ms = 6000) {
     const iv = setInterval(() => { if (test() || Date.now() - t0 > ms) { clearInterval(iv); res(test()); } }, 60);
   });
 }
+/* 스크립트를 동적으로 1회만 로드 (mermaid on-demand용) */
+const _loaded = {};
+function loadScript(src) {
+  if (_loaded[src]) return _loaded[src];
+  _loaded[src] = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = () => res(true); s.onerror = () => rej(new Error('load fail: ' + src));
+    document.head.appendChild(s);
+  });
+  return _loaded[src];
+}
 let _mermaidInit = false;
 function initMermaid() {
   if (_mermaidInit || typeof mermaid === 'undefined') return;
@@ -84,6 +95,7 @@ async function router() {
     if (m.type === 'timeline') return renderTimeline(data, box);
     box.innerHTML = `<pre>${esc(JSON.stringify(data, null, 2))}</pre>`;
   } catch (e) {
+    console.error('[semi] render fail:', m.id, e);
     box.innerHTML = `<div class="planned-page">로드 실패: ${esc(m.src || m.id)}<br><small>${esc(e.message)}</small></div>`;
   }
 }
@@ -165,10 +177,11 @@ async function renderChapter(m, box) {
     const btn = cp.querySelector('.cp-reveal');
     if (btn) btn.addEventListener('click', () => cp.classList.add('open'));
   });
-  // mermaid 렌더 (있으면; 없으면 다이어그램만 생략, 본문은 유지)
+  // mermaid: 다이어그램이 있을 때만 on-demand 로드 (실패해도 본문은 유지)
   try {
     const nodes = box.querySelectorAll('.mermaid');
-    if (nodes.length && await waitFor(() => typeof mermaid !== 'undefined', 4000)) {
+    if (nodes.length) {
+      await loadScript('lib/mermaid.min.js');
       initMermaid();
       await mermaid.run({ nodes });
     }
