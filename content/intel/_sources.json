@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "id": "src-panmnesia-cxl-fabric",
+      "title": "Panmnesia CXL fabric — 개방 진영 한국 스타트업",
+      "url": "https://panmnesia.com",
+      "tier": "vendor",
+      "route": "timeline",
+      "result": "timeline += tl-src-panmnesia-cxl-fabric (2024)"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "인사이트 카드",
+  "subtitle": "기술 → NPU 함의 → 투자 크로스링크 · why-now 인과 · 하이프 워치",
+  "cards": [
+    {
+      "id": "ins-standards-war",
+      "title": "개방 표준 vs 독자 — 인터커넥트 표준 전쟁",
+      "wall": "interconnect",
+      "kind": "thesis",
+      "body": "NVIDIA는 GPU 스케일업을 NVLink(독자)로 묶어 해자를 만든다. 이에 맞서 Marvell·Broadcom·스타트업은 하이퍼스케일러 커스텀 실리콘을 개방 표준(UCIe·CXL·UALink·UEC)으로 무장시킨다. NVLink Fusion으로 NVIDIA가 C2C를 커스텀에 부분 개방한 것도 이 압력의 산물. 누가 이 구도에서 이기나 = J↔K(투자) 직결.",
+      "players": ["NVIDIA", "Marvell", "Broadcom", "AMD", "Microsoft", "Meta"],
+      "links": [
+        { "label": "플레이어 지도", "href": "#/player-map" },
+        { "label": "병목 지도 · interconnect", "href": "#/bottleneck-map" }
+      ],
+      "source": { "label": "업계 상식 (semi-lab 종합)", "url": "", "tier": "synthesis" },
+      "date": "2026-06-30"
+    },
+    {
+      "id": "ins-cxl-memory-front",
+      "title": "CXL의 1차 전장은 GPU가 아니라 메모리 풀링이다",
+      "wall": "memory",
+      "kind": "why-now",
+      "body": "LLM이 메모리 용량·대역폭 바운드 → GPU/서버당 HBM·DDR 부족 + 스트랜디드 DRAM → Type 3 메모리 확장기/풀링이 CXL의 첫 양산 물결. coherence 부담이 적은 Type 3(.io+.mem)이 먼저, Type 2(GPU coherent)는 늦게. CXL을 NVLink와 같은 칸에 놓으면 오독 — CXL은 CPU측 메모리 벽을 친다.",
+      "players": ["Astera Labs", "Marvell", "Samsung", "Micron", "Panmnesia"],
+      "links": [
+        { "label": "CXL深 L1 · 인지", "href": "#/cxl-L1" },
+        { "label": "CXL深 L2 · Type 1/2/3", "href": "#/cxl-L2" }
+      ],
+      "source": { "label": "업계 상식 (semi-lab 종합)", "url": "", "tier": "synthesis" },
+      "date": "2026-06-30"
+    },
+    {
+      "id": "ins-serdes-floor",
+      "title": "SerDes/SI가 모든 길의 공통 바닥 — 전이 레버리지",
+      "wall": "interconnect",
+      "kind": "cross-link",
+      "body": "CXL PHY·UCIe D2D·co-packaged optics가 모두 고속 SerDes/시그널 인테그리티 위에 선다. 한 곳을 깊게 파면 인터커넥트·D2D·광으로 전이 → 1차 깊이 후보로 레버리지가 가장 크다. Nick의 20년 RTL/SI 직관이 그대로 깊이로 전환되는 지점.",
+      "players": ["Synopsys", "Cadence", "Alphawave", "Marvell"],
+      "links": [
+        { "label": "병목 지도 · interconnect", "href": "#/bottleneck-map" }
+      ],
+      "source": { "label": "업계 상식 (semi-lab 종합)", "url": "", "tier": "synthesis" },
+      "date": "2026-06-30"
+    }
+  ]
+}

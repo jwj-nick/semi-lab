@@ -1,0 +1,81 @@
+{
+  "title": "플레이어 지도",
+  "thesis": "개방 표준(UCIe·CXL·UALink·UEC) vs 독자(NVIDIA NVLink) 전쟁. NVIDIA는 스케일업을 독자로 묶어 해자를 쌓고, Marvell·Broadcom·스타트업은 하이퍼스케일러 커스텀 실리콘을 개방 표준으로 무장시켜 대항한다. 누가 이 구도에서 이기나 = J↔K(투자) 직결. 두 진영 모두 바닥은 SerDes/SI.",
+  "legend": {
+    "open": "개방 표준 진영 (UCIe·CXL·UALink·UEC)",
+    "proprietary": "독자·수직통합 진영",
+    "neutral": "인에이블러 / 중립 (양 진영에 공급)"
+  },
+  "categories": [
+    {
+      "id": "foundry-pkg",
+      "name": "파운드리 · 패키징",
+      "wall": "power",
+      "players": [
+        { "name": "TSMC", "country": "TW", "stance": "neutral", "what": "CoWoS · InFO · SoIC · 3DFabric — 첨단 패키징의 사실상 독점 인에이블러", "walls": ["power", "interconnect"] },
+        { "name": "Intel Foundry", "country": "US", "stance": "open", "what": "EMIB · Foveros · UCIe 표준 주도", "walls": ["interconnect", "power"] },
+        { "name": "Samsung Foundry", "country": "KR", "stance": "neutral", "what": "SAINT 2.5D/3D 패키징, HBM 수직 연계", "walls": ["power", "memory"] },
+        { "name": "ASE / Amkor", "country": "TW/US", "stance": "neutral", "what": "OSAT — 어드밴스드 패키징 외주 캐파", "walls": ["power"] }
+      ]
+    },
+    {
+      "id": "memory",
+      "name": "메모리 (HBM · CXL 모듈)",
+      "wall": "memory",
+      "players": [
+        { "name": "SK hynix", "country": "KR", "stance": "neutral", "what": "HBM 리더 — NVIDIA 주 공급. 메모리 벽의 핵심", "walls": ["memory"] },
+        { "name": "Samsung", "country": "KR", "stance": "neutral", "what": "HBM + PIM(HBM-PIM/AiM) + CXL CMM 모듈", "walls": ["memory"] },
+        { "name": "Micron", "country": "US", "stance": "neutral", "what": "HBM3E/4 + CXL 메모리 모듈(CMM)", "walls": ["memory"] }
+      ]
+    },
+    {
+      "id": "cxl",
+      "name": "CXL 컨트롤러 · 스위치",
+      "wall": "interconnect",
+      "players": [
+        { "name": "Astera Labs", "country": "US", "stance": "open", "what": "Leo CXL 메모리 컨트롤러 · Aries PCIe/CXL 리타이머 — 개방 진영 대표주", "walls": ["interconnect", "memory"] },
+        { "name": "Marvell", "country": "US", "stance": "open", "what": "Structera CXL near-memory/expander + 톱티어 SerDes + 커스텀 실리콘", "walls": ["interconnect", "memory"] },
+        { "name": "Montage Technology", "country": "CN", "stance": "open", "what": "MXC CXL 메모리 컨트롤러, RCD/DB 메모리 인터페이스 강자", "walls": ["interconnect", "memory"] },
+        { "name": "Panmnesia", "country": "KR", "stance": "open", "what": "CXL fabric·스위치 — 메모리 풀링/sharing (한국 스타트업)", "walls": ["interconnect", "memory"] },
+        { "name": "Broadcom", "country": "US", "stance": "open", "what": "Atlas CXL/PCIe 스위치 + XDSiP 3.5D 패키징 + 하이퍼스케일러 커스텀 XPU", "walls": ["interconnect"] },
+        { "name": "MemVerge", "country": "US", "stance": "open", "what": "메모리 티어링 소프트웨어 — CXL 풀을 OS/앱에 노출", "walls": ["memory"] }
+      ]
+    },
+    {
+      "id": "chiplet-d2d",
+      "name": "Chiplet · D2D",
+      "wall": "interconnect",
+      "players": [
+        { "name": "AMD", "country": "US", "stance": "open", "what": "Zen IO die · MI300 3D 스택 · Infinity Fabric, UCIe/UALink 지지", "walls": ["interconnect"] },
+        { "name": "Intel", "country": "US", "stance": "open", "what": "EMIB·Foveros·Ponte Vecchio, UCIe 주도", "walls": ["interconnect"] },
+        { "name": "NVIDIA", "country": "US", "stance": "proprietary", "what": "NV-HBI(Blackwell 2-die 10TB/s) · NVLink-C2C · NVLink Fusion으로 커스텀에 부분 개방", "walls": ["interconnect"] },
+        { "name": "Eliyan", "country": "US", "stance": "open", "what": "NuLink — 인터포저 없이 유기 기판에서 D2D (패키징 비용 파괴)", "walls": ["interconnect", "power"] },
+        { "name": "Baya Systems", "country": "US", "stance": "open", "what": "chiplet NoC / fabric IP", "walls": ["interconnect"] },
+        { "name": "Ayar Labs", "country": "US", "stance": "open", "what": "광 chiplet I/O (TeraPHY) — in-package 광 인터커넥트", "walls": ["interconnect", "power"] }
+      ]
+    },
+    {
+      "id": "ip-serdes",
+      "name": "IP · SerDes (공통 바닥)",
+      "wall": "interconnect",
+      "players": [
+        { "name": "Synopsys", "country": "US", "stance": "neutral", "what": "UCIe·PCIe·CXL PHY+컨트롤러 IP, 224G SerDes", "walls": ["interconnect"] },
+        { "name": "Cadence", "country": "US", "stance": "neutral", "what": "UCIe·112G/224G SerDes PHY IP", "walls": ["interconnect"] },
+        { "name": "Alphawave Semi", "country": "UK", "stance": "neutral", "what": "고속 SerDes·chiplet IP·커스텀 실리콘", "walls": ["interconnect", "power"] },
+        { "name": "Alchip / GUC", "country": "TW", "stance": "neutral", "what": "ASIC 디자인 서비스 + UCIe 통합", "walls": ["interconnect"] }
+      ]
+    },
+    {
+      "id": "system",
+      "name": "시스템 · 하이퍼스케일러",
+      "wall": "interconnect",
+      "players": [
+        { "name": "NVIDIA", "country": "US", "stance": "proprietary", "what": "NVLink 스케일업 + NVSwitch — 독자 해자의 핵심. 표준 전쟁의 한 축", "walls": ["interconnect", "power"] },
+        { "name": "Google", "country": "US", "stance": "proprietary", "what": "TPU + OCS(광 회선 스위치) 스케일아웃 — 자체 수직 통합", "walls": ["interconnect"] },
+        { "name": "AWS", "country": "US", "stance": "proprietary", "what": "Trainium/Inferentia + Nitro — 커스텀 실리콘", "walls": ["interconnect", "compute"] },
+        { "name": "Microsoft / Meta", "country": "US", "stance": "open", "what": "Maia/MTIA 커스텀 + UALink·UEC 컨소시엄 주도 (개방으로 NVIDIA 대항)", "walls": ["interconnect"] },
+        { "name": "UALink / UEC 컨소시엄", "country": "—", "stance": "open", "what": "개방 스케일업(UALink)·스케일아웃(Ultra Ethernet) 표준 단체", "walls": ["interconnect"] }
+      ]
+    }
+  ]
+}

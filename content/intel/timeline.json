@@ -1,0 +1,90 @@
+{
+  "title": "로드맵 타임라인",
+  "subtitle": "표준 · 제품 · 패키징 이정표 (append-only · 인제스천이 갱신)",
+  "events": [
+    {
+      "id": "tl-cxl-1x",
+      "year": "2019",
+      "label": "CXL 1.0/1.1 컨소시엄 발족",
+      "wall": "interconnect",
+      "note": "PCIe PHY 위 coherent 인터커넥트. 디바이스 직접 부착, 메모리 확장의 시작.",
+      "source": {
+        "label": "CXL Consortium",
+        "url": "https://computeexpresslink.org",
+        "tier": "standard"
+      }
+    },
+    {
+      "id": "tl-cxl-20",
+      "year": "2020",
+      "label": "CXL 2.0 — 스위칭 + 메모리 풀링",
+      "wall": "interconnect",
+      "note": "싱글 레벨 스위치, 여러 호스트가 한 풀에서 용량 할당(아직 sharing 아님).",
+      "source": {
+        "label": "CXL Consortium",
+        "url": "https://computeexpresslink.org",
+        "tier": "standard"
+      }
+    },
+    {
+      "id": "tl-ucie-10",
+      "year": "2022",
+      "label": "UCIe 1.0 — chiplet D2D 표준",
+      "wall": "interconnect",
+      "note": "다이 간 개방 인터페이스. adv/std package, FDI/RDI 어댑터. Intel 주도.",
+      "source": {
+        "label": "UCIe Consortium",
+        "url": "https://uciexpress.org",
+        "tier": "standard"
+      }
+    },
+    {
+      "id": "tl-cxl-30",
+      "year": "2022",
+      "label": "CXL 3.0 — fabric + 메모리 sharing",
+      "wall": "interconnect",
+      "note": "PCIe 6.0(256B flit) 기반, back-invalidation으로 다중 호스트 진짜 sharing.",
+      "source": {
+        "label": "CXL Consortium",
+        "url": "https://computeexpresslink.org",
+        "tier": "standard"
+      }
+    },
+    {
+      "id": "tl-ualink-uec",
+      "year": "2024",
+      "label": "UALink · Ultra Ethernet 컨소시엄 출범",
+      "wall": "interconnect",
+      "note": "개방 스케일업(UALink)·스케일아웃(UEC)으로 독자 NVLink에 대항. AMD·Broadcom·MS·Meta 등.",
+      "source": {
+        "label": "UALink / UEC",
+        "url": "https://ualinkconsortium.org",
+        "tier": "standard"
+      }
+    },
+    {
+      "id": "tl-nvlink-fusion",
+      "year": "2025",
+      "label": "NVIDIA NVLink Fusion 발표 (Computex)",
+      "wall": "interconnect",
+      "note": "NVLink-C2C를 커스텀 CPU/가속기에 부분 개방 — 독자 진영의 방어적 개방.",
+      "source": {
+        "label": "NVIDIA (Computex 2025)",
+        "url": "",
+        "tier": "vendor"
+      }
+    },
+    {
+      "id": "tl-src-panmnesia-cxl-fabric",
+      "year": "2024",
+      "label": "Panmnesia CXL fabric — 개방 진영 한국 스타트업",
+      "wall": "interconnect",
+      "note": "Panmnesia가 CXL 기반 메모리 fabric·스위치로 여러 호스트가 메모리를 풀링/sharing하는 구성을 실증. NVLink(독자) 대 개방 표준 구도에서 한국 스타트업의 존재감 — J↔K(투자) 관전 포인트.",
+      "source": {
+        "label": "Panmnesia CXL fabric — 개방 진영 한국 스타트업",
+        "url": "https://panmnesia.com",
+        "tier": "vendor"
+      }
+    }
+  ]
+}

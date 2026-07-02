@@ -1,0 +1,37 @@
+{
+  "title": "semi-lab",
+  "tagline": "반도체 데이터 이동 병목 — 인텔리전스(폭) + CXL深·Chiplet深(깊이)",
+  "home": "bottleneck-map",
+  "sections": [
+    {
+      "id": "intel",
+      "label": "Layer A · 인텔리전스",
+      "hint": "폭 · 쉬운 월간 갱신",
+      "modules": [
+        { "id": "bottleneck-map", "label": "병목 지도", "type": "map", "render": "bottleneck", "src": "maps/bottleneck-map.json" },
+        { "id": "player-map", "label": "플레이어 지도", "type": "map", "render": "players", "src": "maps/player-map.json" },
+        { "id": "insights", "label": "인사이트 카드", "type": "cards", "src": "intel/insights.json" },
+        { "id": "timeline", "label": "로드맵 타임라인", "type": "timeline", "src": "intel/timeline.json" }
+      ]
+    },
+    {
+      "id": "cxl",
+      "label": "Layer B · CXL深",
+      "hint": "깊이 · 실무 전문가 사다리",
+      "modules": [
+        { "id": "cxl-L1", "label": "L1 · 인지", "type": "chapter", "level": "L1", "src": "cxl/L1-cognition.md" },
+        { "id": "cxl-L2", "label": "L2 · 작동원리", "type": "chapter", "level": "L2", "src": "cxl/L2-mechanism.md" },
+        { "id": "cxl-L3", "label": "L3 · 설계감", "type": "chapter", "level": "L3", "status": "planned" },
+        { "id": "cxl-L4", "label": "L4 · 핸즈온", "type": "chapter", "level": "L4", "status": "planned" }
+      ]
+    },
+    {
+      "id": "chiplet",
+      "label": "Layer B · Chiplet深",
+      "hint": "깊이 · 2차 도메인",
+      "modules": [
+        { "id": "chiplet-L1", "label": "L1 · 인지", "type": "chapter", "level": "L1", "status": "planned" }
+      ]
+    }
+  ]
+}

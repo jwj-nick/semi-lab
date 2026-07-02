@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>semi-lab — 반도체 데이터 이동 병목</title>
+  <meta name="description" content="반도체 데이터 이동 병목 기술 — 인텔리전스(폭) + CXL深·Chiplet深(깊이). learn-in-public." />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- 무빌드: marked(마크다운) + mermaid(다이어그램) CDN. defer = 느린/막힌 CDN이 Layer A 첫 페인트를 막지 않게 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <button id="navToggle" aria-label="메뉴" title="메뉴">☰</button>
+  <aside id="sidebar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">◧</span>
+      <span class="brand-text">
+        <strong>semi-lab</strong>
+        <small>데이터 이동 병목</small>
+      </span>
+    </a>
+    <nav id="nav"></nav>
+    <footer class="side-foot">
+      <span class="dot open"></span> 개방표준 &nbsp;
+      <span class="dot prop"></span> 독자 &nbsp;
+      <span class="dot neu"></span> 중립
+      <div class="side-note">learn-in-public · 공개 산업정보 + 분석</div>
+    </footer>
+  </aside>
+  <main id="main">
+    <div id="content"><div class="loading">불러오는 중…</div></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

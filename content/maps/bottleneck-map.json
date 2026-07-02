@@ -1,0 +1,74 @@
+{
+  "title": "병목 지도",
+  "subtitle": "compute ≫ memory · interconnect · power",
+  "thesis": "연산(compute)은 넘쳐난다 — 못 먹이는 게 문제다. FLOPS는 메모리 대역폭·인터커넥트보다 훨씬 빠르게 자랐고, 그 격차가 가속기 *주변*(칩·패키지·랙)의 데이터 이동 병목을 만든다. semi-lab은 compute 자체가 아니라 그 주변 세 벽 — memory · interconnect · power — 을 판다. 새 기술은 모두 '이 벽의 이 자리'로 꽂힌다 (10년 분류축).",
+  "focus_note": "굵은 세 벽(memory·interconnect·power)이 semi-lab의 초점. compute는 기준점(reference)으로만 둔다.",
+  "walls": [
+    {
+      "id": "compute",
+      "name": "Compute",
+      "ko": "연산",
+      "role": "reference",
+      "one_liner": "기준점 — 모두가 먹여야 하는 대상. 가장 빨리 자라서 나머지 셋을 병목으로 만들었다.",
+      "why_wall": "텐서 연산(MAC array)의 처리량은 공정·아키텍처·저정밀(FP8/FP4)·희소성으로 매 세대 급증. 하지만 실측 활용도(MFU)는 종종 30~50% — 연산기는 늘 데이터를 기다린다. '벽'이라기보다 나머지 세 벽을 드러낸 압력원.",
+      "metrics": ["dense/sparse TFLOPS", "FLOPS/W", "MFU(모델 FLOPS 활용도)", "정밀도(FP16→FP8→FP4)"],
+      "tech": [
+        { "name": "Systolic / tensor array", "note": "MAC 재사용으로 데이터 이동 최소화 (NVDLA·TPU·codec IP의 공통 패턴)", "players": ["NVIDIA", "Google TPU", "AMD"] },
+        { "name": "저정밀 + 희소성", "note": "FP8/FP4·structured sparsity로 같은 면적에 더 많은 연산 → 메모리 대역폭 압력 가중", "players": ["NVIDIA", "AMD"] },
+        { "name": "Wafer-scale / dataflow", "note": "거대 단일 다이로 off-chip 이동 회피", "players": ["Cerebras", "Groq", "SambaNova"] }
+      ],
+      "cross": "A(NVDLA)·codec와 직결: MAC array는 늘 굶주린다. 연산 늘리기보다 '먹이는 길'이 진짜 설계 문제."
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "ko": "메모리",
+      "role": "wall",
+      "one_liner": "용량과 대역폭 둘 다 부족 — 모델·KV-cache는 커지는데 GPU당 메모리는 한정.",
+      "why_wall": "어텐션·디코딩은 대역폭 바운드(연산보다 메모리 읽기가 율속). 동시에 GPU당 HBM 용량이 모델/KV-cache 크기를 제한 → 스트랜디드 메모리, 풀링·티어링 수요. HBM은 비싸고 열·전력 부담 큼.",
+      "metrics": ["GB/s per stack (HBM3E ~1.2TB/s, HBM4 목표↑)", "용량 GB/GPU", "pJ/bit", "refresh·thermal 전력", "effective vs peak BW"],
+      "tech": [
+        { "name": "HBM3E / HBM4", "note": "스택 대역폭·용량 증대. HBM4는 더 넓은 IO·커스텀 베이스 다이", "players": ["SK hynix", "Samsung", "Micron"] },
+        { "name": "CXL.mem 확장·풀링", "note": "PCIe PHY 위 coherent load/store로 메모리 용량을 박스 밖으로 — 스트랜디드 메모리 회수", "players": ["Astera Labs", "Marvell", "Montage", "Panmnesia"] },
+        { "name": "Tiered memory", "note": "HBM(빠름·작음) → DDR → CXL(느림·큼) 계층. 데이터 온도별 배치", "players": ["MemVerge", "Marvell Structera"] },
+        { "name": "PIM / near-memory", "note": "메모리 안/옆에서 연산해 이동 자체를 제거", "players": ["Samsung PIM", "SK hynix AiM", "UPMEM"] }
+      ],
+      "cross": "→ CXL深의 출발점(왜 tiered memory). 투자[K]: HBM = SK하이닉스·삼성 핵심 마진."
+    },
+    {
+      "id": "interconnect",
+      "name": "Interconnect",
+      "ko": "인터커넥트",
+      "role": "wall",
+      "spine": true,
+      "one_liner": "코어↔칩↔패키지↔랙 사이로 데이터를 옮기는 길 — semi-lab 깊이의 척추.",
+      "why_wall": "스케일업(한 노드 안 GPU 다수를 한 메모리처럼)·스케일아웃(노드 간) 모두 대역폭·지연·전력에 막힘. 개방표준(CXL·UCIe·UALink·UEC) vs 독자(NVLink) 전쟁의 무대. SerDes/SI가 모든 층의 공통 바닥.",
+      "metrics": ["GB/s (링크 총량)", "GB/s/mm beachfront(shoreline) BW", "지연 ns", "pJ/bit", "reach (mm~m)", "BER / eye margin"],
+      "tech": [
+        { "name": "PCIe 6.0/7.0", "note": "PAM4·FLIT — CXL의 물리 바닥", "players": ["PCI-SIG", "Synopsys", "Cadence"] },
+        { "name": "CXL", "note": ".io/.cache/.mem coherent — 메모리 확장·풀링·fabric (우선 깊이 ①)", "players": ["Astera Labs", "Broadcom", "Panmnesia"] },
+        { "name": "UCIe (chiplet D2D)", "note": "다이 간 표준 인터페이스 — adv/std pkg, FDI/RDI (우선 깊이 ②)", "players": ["Intel", "AMD", "Synopsys", "Cadence"] },
+        { "name": "NVLink / NV-HBI / NVLink Fusion", "note": "NVIDIA 독자 스케일업·D2D. Fusion으로 커스텀에 부분 개방", "players": ["NVIDIA"] },
+        { "name": "UALink / Ultra Ethernet", "note": "독자 NVLink에 맞서는 개방 스케일업·스케일아웃 컨소시엄", "players": ["AMD", "Broadcom", "Microsoft", "Meta"] },
+        { "name": "Co-packaged optics (CPO)", "note": "전기 SerDes 한계를 광으로 — 에너지/도달거리", "players": ["Ayar Labs", "Broadcom", "NVIDIA"] }
+      ],
+      "cross": "★ Nick의 1차 깊이(CXL深·Chiplet深). 핸즈온 = 링크/트랜잭션 레이어·D2D PHY 모델·RTL."
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "ko": "전력",
+      "role": "wall",
+      "one_liner": "랙 스케일의 진짜 천장 — 데이터 이동이 에너지 예산을 먹는다.",
+      "why_wall": "비트를 패키지·랙 너머로 옮기는 비용 ≫ MAC 한 번. NVL72급은 ~120kW/랙. 에너지/bit·열·전력 전달(PDN)이 대역폭만큼 설계를 제약. 그래서 짧은 링크(advanced packaging)·저전압 SerDes·광이 중요.",
+      "metrics": ["pJ/bit (이동 에너지)", "energy/token", "W/mm² 열밀도", "랙 kW", "PUE", "전력 전달 IR-drop"],
+      "tech": [
+        { "name": "저전압 SerDes", "note": "링크 전력 = SI·EQ와 직접 트레이드오프", "players": ["Marvell", "Alphawave", "Broadcom"] },
+        { "name": "Advanced packaging", "note": "다이를 붙여 링크를 짧게 → 에너지/bit 급감 (CoWoS·SoIC·Foveros)", "players": ["TSMC", "Intel", "Samsung"] },
+        { "name": "광 (energy/bit)", "note": "장거리에서 전기보다 에너지·열 유리", "players": ["Ayar Labs", "Broadcom"] },
+        { "name": "Backside PDN / 액침냉각", "note": "전력 전달과 열 제거 — 밀도의 마지막 빗장", "players": ["TSMC", "Intel"] }
+      ],
+      "cross": "'데이터 이동 = 에너지 병목'이 인터커넥트·패키징이 중요한 진짜 이유. compute보다 여기서 진다."
+    }
+  ]
+}
