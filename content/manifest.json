@@ -20,7 +20,9 @@
       "hint": "깊이 · 실무 전문가 사다리",
       "modules": [
         { "id": "cxl-L1", "label": "L1 · 인지", "type": "chapter", "level": "L1", "src": "cxl/L1-cognition.md" },
+        { "id": "cxl-pcie", "label": "기반 · PCIe와 레이어", "type": "chapter", "level": "基", "src": "cxl/pcie-layers.md" },
         { "id": "cxl-L2", "label": "L2 · 작동원리", "type": "chapter", "level": "L2", "src": "cxl/L2-mechanism.md" },
+        { "id": "cxl-nvlink", "label": "심화 · CXL vs NVLink", "type": "chapter", "level": "vs", "src": "cxl/vs-nvlink.md" },
         { "id": "cxl-L3", "label": "L3 · 설계감", "type": "chapter", "level": "L3", "status": "planned" },
         { "id": "cxl-L4", "label": "L4 · 핸즈온", "type": "chapter", "level": "L4", "status": "planned" }
       ]

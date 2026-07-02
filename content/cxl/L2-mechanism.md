@@ -4,13 +4,11 @@
 CXL은 **PCIe PHY를 공유**하되 링크 협상에서 CXL 모드로 들어가, **`.io`/`.cache`/`.mem`** 세 프로토콜을 **flit 단위로 멀티플렉싱**한다. 디바이스는 어떤 프로토콜을 쓰느냐로 **Type 1/2/3**이 갈리고, coherence는 **bias 모드**(Type 2)와 **back-invalidation**(3.0)으로 관리된다. RTL 관점에선 **link layer + transaction layer 스택** — codec/NVDLA의 AXI/프로토콜 검증 경험이 그대로 전이된다.
 :::
 
-## 1. 물리 바닥 — 왜 PCIe 위에 얹나
+## 1. 물리 바닥 (복습) — 어느 레이어의 일인지
 
-CXL은 **별도 PHY를 만들지 않는다.** PCIe 5.0/6.0과 **같은 전기 레인·속도·채널**을 쓰고, 링크업 시 **alternate protocol negotiation**으로 CXL 모드를 켠다. 이유는 단순하다 — **생태계 재사용**: 보드·커넥터·리타이머·SerDes·SI 노하우를 그대로 상속. 새 인터커넥트의 가장 비싼 부분(고속 SerDes/SI)을 0부터 안 만든다.
+앞 [기반 · PCIe와 레이어](#/cxl-pcie)에서 스택을 해부했다. 한 줄 복습: CXL은 **PCIe PHY를 상속**(Flex Bus, alternate protocol negotiation)하고, `.io`는 **PCIe 스택 재사용**, `.cache`/`.mem`은 **CXL 전용 flit 링크 레이어**를 타며, **ARB/MUX**가 하나의 링크에 먹싱한다. 이 페이지의 프로토콜·flit·coherence는 전부 **트랜잭션/링크 레이어의 일** — PHY(SerDes/SI)는 공통 바닥으로 상속된 것이다.
 
-:::analogy
-새 프로토콜을 위해 PHY를 새로 깔지 않고 **검증된 AXI 인프라 위에 코히런시 레이어만 얹는** 것과 같다. SI·타이밍 클로저가 끝난 바닥을 재사용 → 리스크는 트랜잭션/링크 레이어에 집중된다. (= semi-lab이 "SerDes/SI가 공통 바닥"이라 말하는 이유.)
-:::
+> 즉 아래 내용은 "PHY 위 두 레이어(link·transaction)에서 무슨 일이 벌어지나"의 상세다.
 
 ## 2. 세 프로토콜 — 무엇을, 어느 방향으로
 
@@ -23,6 +21,22 @@ CXL은 **별도 PHY를 만들지 않는다.** PCIe 5.0/6.0과 **같은 전기 �
 - **`.io`는 항상 있다** — 발견·설정의 부트스트랩. 코히런시 없는 PCIe 의미론.
 - **`.cache`는 디바이스가 주체** — 가속기가 호스트 데이터를 캐시 라인으로 끌어와 작업. 호스트 홈 에이전트가 일관성 추적.
 - **`.mem`은 호스트가 주체** — 디바이스 메모리를 **HDM(Host-managed Device Memory)** 으로 호스트 주소공간에 매핑, 평범한 `load`/`store`로 접근.
+
+**예시 — CXL.mem 읽기 한 번(Type 3 메모리 확장기):** CPU가 CXL 메모리 영역의 주소를 `load` → 홈 에이전트가 그 주소가 **HDM(디바이스 메모리)** 임을 디코드 → `.mem` 요청(`MemRd`)을 flit으로 링크에 실어 디바이스로 → 디바이스 컨트롤러가 자기 DRAM에서 캐시라인을 읽어 `MemData` flit으로 응답. **TLP/DLLP 없이 flit 경로** — 그래서 PCIe DMA보다 지연이 낮다.
+
+```mermaid
+sequenceDiagram
+  participant C as CPU core
+  participant HA as Home Agent (호스트)
+  participant D as CXL Type3 컨트롤러
+  C->>HA: load (HDM 주소)
+  HA->>D: CXL.mem MemRd (flit)
+  D->>D: 자체 DRAM 읽기
+  D-->>HA: MemData (cacheline, flit)
+  HA-->>C: 데이터 반환
+```
+
+> Type 3은 `.cache`가 없어 **디바이스가 호스트 캐시를 건드리지 않는다** → 위 흐름에 snoop·bias가 없다. Type 2였다면 여기에 coherence 협상(§5)이 낀다.
 
 ## 3. 디바이스 Type — 프로토콜 조합이 곧 정체성
 
@@ -118,5 +132,11 @@ A: 물리적 이유 = **추가 hop의 latency**(PHY+컨트롤러+프로토콜 �
 H: 빠르기로 못 이기면 무엇으로 이기나(용량). 데이터 온도.
 ```
 
+## 8. 참고 링크
+
+- [CXL Consortium](https://computeexpresslink.org/) — .io/.cache/.mem·Type·flit·coherence 스펙
+- [Wikipedia · Compute Express Link](https://en.wikipedia.org/wiki/Compute_Express_Link) — Type 1/2/3·버전 요약
+- [SNIA](https://www.snia.org/) — HDM·티어링 활용 자료
+
 ---
-**다음 → L3 설계감(예정):** 링크 버짓·latency를 *숫자로*, bias FSM·snoop 흐름, 풀링 vs sharing 정량 시나리오. **핸즈온(L4):** link/transaction 레이어 모델·RTL.
+**다음 → [심화 · CXL vs NVLink](#/cxl-nvlink):** NVIDIA 상대 기술(NVLink·C2C·NVSwitch·Fusion) 분석 — 어디서 경쟁하고 어디서 상보적인가. **그다음 사다리 → L3 설계감(예정):** 링크 버짓·latency를 *숫자로*, bias FSM·snoop 흐름. **핸즈온(L4):** link/transaction 레이어 모델·RTL.

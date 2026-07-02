@@ -33,7 +33,7 @@ CXL은 **PCIe와 같은 전기 PHY**(같은 레인·속도)를 쓰되, 링크 �
 | **CXL.cache** | 디바이스가 **호스트 메모리를 캐시** | 일관 |
 | **CXL.mem** | 호스트가 **디바이스 메모리를 load/store** | 일관 |
 
-> 세 프로토콜의 구조·flit·Type 매핑은 **L2 작동원리**에서 깊게 — 여기선 "한 PHY 위 세 의미론"만 잡는다.
+> "PCIe 위에 얹는다"는 게 레이어 단위로 무슨 뜻인지 — PCIe가 담당하는 일과 CXL이 더하는 일, ARB/MUX·Flex Bus 협상 — 은 바로 다음 [기반 · PCIe와 레이어](#/cxl-pcie)에서 해부한다. 세 프로토콜의 *내부* 구조·flit·Type은 [L2 작동원리](#/cxl-L2)에서.
 
 ## 4. 버전 한눈에 — 무엇이 풀렸나
 
@@ -55,9 +55,17 @@ LLM이 **메모리 용량·대역폭 바운드** → GPU당 HBM 부족 → 스�
 **CXL ≠ NVLink 대체가 아니다.** CXL은 본질이 **CPU 중심 coherent 메모리 확장/풀링**. GPU-GPU 초고대역 스케일업은 NVLink·UALink의 영역. 둘을 같은 칸에 놓으면 플레이어 지도를 오독한다 — CXL의 1차 전장은 **메모리 벽**이다.
 :::
 
-## 6. 플레이어 한 줄
+## 6. 플레이어 한 줄 + 실물 예시
 
 [플레이어 지도](#/player-map) CXL 칸: **Astera Labs**(Leo 컨트롤러·Aries 리타이머) · **Marvell Structera** · **Montage MXC** · **Panmnesia**🇰🇷(fabric/스위치) · **Broadcom Atlas**(스위치) · **MemVerge**(티어링 SW). 호스트: Intel(원조)·AMD / 메모리: 삼성·SK하이닉스·Micron(CMM 모듈).
+
+**실물로 잡기:** CXL의 첫 양산 형태는 대개 **메모리 확장 모듈(CMM)** 또는 **컨트롤러 칩**이다 — 예: Astera **Leo**(CXL 메모리 컨트롤러 SoC), 삼성·Micron의 **CXL 메모리 모듈(E3.S 폼팩터, DDR을 CXL로 노출)**. 서버 입장에선 "PCIe 슬롯에 꽂았는데 OS가 *느리지만 큰 DRAM*으로 인식하는" 디바이스다. (이게 왜 Type 3인지는 [L2](#/cxl-L2)에서.)
+
+## 7. 참고 링크
+
+- [CXL Consortium](https://computeexpresslink.org/) — 표준 원본·화이트페이퍼
+- [Wikipedia · Compute Express Link](https://en.wikipedia.org/wiki/Compute_Express_Link) — 버전·개요
+- [SNIA](https://www.snia.org/) — 메모리 티어링·CXL 활용 교육 자료
 
 ```check
 Q: PCIe가 멀쩡히 데이터를 옮기는데, CXL.cache/.mem이 추가로 푸는 문제는 정확히 무엇인가? 한 단어로 그 차이의 핵심을 말하고, 그게 '메모리 풀링'을 왜 가능케 하는지 설명하라.
@@ -72,4 +80,4 @@ H: 누가 무엇을 묶나 — 메모리를 묶나, GPU를 묶나.
 ```
 
 ---
-**다음 → [L2 작동원리](#/cxl-L2):** .io/.cache/.mem 내부 구조, Type 1/2/3, flit, coherence(bias) 모델, latency 예산.
+**다음 → [기반 · PCIe와 레이어](#/cxl-pcie):** "PCIe 위에 얹는다"의 실체 — 레이어의 의미, PCIe가 하는 일 vs CXL이 더하는 일, Flex Bus·ARB/MUX. 그다음 [L2 작동원리](#/cxl-L2).
