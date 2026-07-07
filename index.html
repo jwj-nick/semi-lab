@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>semi-lab — 반도체 데이터 이동 병목</title>
   <meta name="description" content="반도체 데이터 이동 병목 기술 — 인텔리전스(폭) + CXL深·Chiplet深(깊이). learn-in-public." />
+  <!-- 테마 초기화: CSS 페인트 전에 적용해 깜빡임(FOUC) 방지. 기본 = 다크(브랜드) -->
+  <script>try{var t=localStorage.getItem('semi-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
   <link rel="stylesheet" href="styles.css" />
   <!-- 무빌드·CDN 비의존: marked는 로컬 vendor(필수), mermaid는 챕터에서 on-demand 로드 -->
   <script defer src="lib/marked.min.js"></script>
@@ -21,6 +23,7 @@
     </a>
     <nav id="nav"></nav>
     <footer class="side-foot">
+      <button id="themeToggle" type="button" aria-label="라이트/다크 전환"><span class="ti-icon">🌙</span><span class="ti-label">다크</span></button>
       <span class="dot open"></span> 개방표준 &nbsp;
       <span class="dot prop"></span> 독자 &nbsp;
       <span class="dot neu"></span> 중립

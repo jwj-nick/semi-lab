@@ -44,6 +44,26 @@ graph TB
 | **지연 성향** | +한 hop = "메모리 티어" | GPU 밀결합 최적 |
 | **이기는 곳** | 메모리 풀/티어·TCO·CPU 부착 | LLM 학습/추론 스케일업·GPU collective |
 
+**대역폭 자릿수 — 눈으로:**
+
+<figure class="fig">
+  <svg viewBox="0 0 440 150" role="img" aria-label="CXL과 NVLink 대역폭 비교 막대">
+    <g font-size="11">
+      <text class="f-dim" x="4" y="28" font-size="10.5">CXL.mem (PCIe6 x16)</text>
+      <rect class="f-acc" x="150" y="16" width="19" height="20" rx="3"/>
+      <text class="f-faint" x="174" y="30" font-size="9.5">~0.12 TB/s</text>
+      <text class="f-dim" x="4" y="70" font-size="10.5">NVLink-C2C</text>
+      <rect class="f-prop" x="150" y="58" width="140" height="20" rx="3"/>
+      <text class="f-faint" x="295" y="72" font-size="9.5">~0.9 TB/s</text>
+      <text class="f-dim" x="4" y="112" font-size="10.5">NVLink 5 (GPU aggr.)</text>
+      <rect class="f-prop" x="150" y="100" width="280" height="20" rx="3"/>
+      <text class="f-on" x="290" y="114" font-size="9.5" text-anchor="middle" style="fill:var(--on-accent)">~1.8 TB/s</text>
+    </g>
+    <text class="f-faint" x="150" y="140" font-size="9">방향/집계 기준이 섞인 근사치 — 자릿수 감(感)만 볼 것. NV-HBI(다이간)는 ~10 TB/s로 축 밖.</text>
+  </svg>
+  <figcaption>CXL은 이 축에서 경쟁하지 않는다 — 승부는 대역폭이 아니라 메모리 용량·TCO</figcaption>
+</figure>
+
 :::gotcha
 **대역폭 숫자만 보고 "NVLink 압승"이라 결론내면 오독이다.** CXL은 GPU 대역폭 경쟁을 *하려는 게 아니다.* CXL의 승부처는 **메모리 용량/TCO** — 스트랜디드 DRAM 회수, 티어링. 실제로 **NVIDIA 시스템조차 CPU측 메모리 확장엔 CXL을 쓴다.** 두 기술은 대부분 **상보적**이고, 겹치는 접점은 §3의 한 곳뿐.
 :::
@@ -55,7 +75,7 @@ CXL과 NVLink가 *직접* 경쟁하는 유일한 지점: **가속기를 CPU와 c
 - **CXL Type 2** (`.io`+`.cache`+`.mem`, bias 모드) = 개방 표준으로 가속기↔CPU 일관성.
 - **NVLink-C2C** = NVIDIA 독자로 GPU↔CPU 일관성 (Grace-Hopper). 훨씬 높은 대역폭, 대신 NVIDIA 생태계 종속.
 
-여기서 선택은 **"개방 표준의 유연성 vs 독자의 대역폭·통합"** — J의 핵심 긴장이 압축된 지점이다.
+여기서 선택은 **"개방 표준의 유연성 vs 독자의 대역폭·통합"** — 개방 대 독자 긴장이 가장 압축된 지점이다.
 
 ## 4. 스케일업의 진짜 개방 라이벌 = UALink (CXL 아님)
 
@@ -88,7 +108,7 @@ graph LR
 
 - **왜?** UALink·커스텀 실리콘 연합이 커지자, NVIDIA가 **"우리 fabric에 들어와라"**로 생태계 락인을 방어·확장.
 - **한계:** 개방이라도 **중심은 여전히 NVLink(NVIDIA)**. 진짜 다벤더 표준(UALink)과는 통제권이 다르다.
-- **투자[K] 함의:** 커스텀 실리콘(Marvell·Broadcom)·리타이머/스위치(Astera) 플레이어가 어느 진영에 얼마나 실리는지가 관전 포인트.
+- **투자 함의:** 커스텀 실리콘(Marvell·Broadcom)·리타이머/스위치(Astera) 플레이어가 어느 진영에 얼마나 실리는지가 관전 포인트.
 
 :::analogy
 독자 대 개방은 codec 세계의 **독점 코덱 vs 개방 표준(AV1/VVC)** 구도와 같다. 독자는 수직 통합으로 성능·통합 우위, 개방은 다벤더·비용·유연성. NVLink Fusion = 독자 진영이 "부분 개방"으로 개방 진영의 명분을 흡수하려는 수 — 표준 전쟁의 전형적 수순.
@@ -125,4 +145,4 @@ H: 왜 지금 개방했나. 개방하되 무엇을 지키나.
 ```
 
 ---
-**연결:** [플레이어 지도](#/player-map)의 stance 축(개방/독자/중립)이 이 기술 분석의 시각화다. **다음 사다리 → L3 설계감(예정):** 링크 버짓·latency를 숫자로, 풀링 vs sharing 정량 시나리오.
+**연결:** [플레이어 지도](#/player-map)의 stance 축(개방/독자/중립)이 이 기술 분석의 시각화다. **다음 사다리 → [L3 설계감](#/cxl-L3):** 링크 버짓·latency를 숫자로, 풀링 vs sharing 정량 시나리오.

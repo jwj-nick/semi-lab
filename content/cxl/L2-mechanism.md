@@ -139,4 +139,4 @@ H: 빠르기로 못 이기면 무엇으로 이기나(용량). 데이터 온도.
 - [SNIA](https://www.snia.org/) — HDM·티어링 활용 자료
 
 ---
-**다음 → [심화 · CXL vs NVLink](#/cxl-nvlink):** NVIDIA 상대 기술(NVLink·C2C·NVSwitch·Fusion) 분석 — 어디서 경쟁하고 어디서 상보적인가. **그다음 사다리 → L3 설계감(예정):** 링크 버짓·latency를 *숫자로*, bias FSM·snoop 흐름. **핸즈온(L4):** link/transaction 레이어 모델·RTL.
+**다음 → [심화 · CXL vs NVLink](#/cxl-nvlink):** NVIDIA 상대 기술(NVLink·C2C·NVSwitch·Fusion) 분석 — 어디서 경쟁하고 어디서 상보적인가. **그다음 사다리 → [L3 설계감](#/cxl-L3):** 링크 버짓·latency를 *숫자로*, bias FSM·snoop 흐름. **핸즈온(L4):** link/transaction 레이어 모델·RTL.

@@ -33,7 +33,7 @@
         { "name": "Tiered memory", "note": "HBM(빠름·작음) → DDR → CXL(느림·큼) 계층. 데이터 온도별 배치", "players": ["MemVerge", "Marvell Structera"] },
         { "name": "PIM / near-memory", "note": "메모리 안/옆에서 연산해 이동 자체를 제거", "players": ["Samsung PIM", "SK hynix AiM", "UPMEM"] }
       ],
-      "cross": "→ CXL深의 출발점(왜 tiered memory). 투자[K]: HBM = SK하이닉스·삼성 핵심 마진."
+      "cross": "→ CXL深의 출발점(왜 tiered memory). 투자 관점: HBM = SK하이닉스·삼성 핵심 마진."
     },
     {
       "id": "interconnect",

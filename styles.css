@@ -17,9 +17,35 @@
   --memory: #7dd3fc;
   --interconnect: #5eead4;
   --power: #fbbf24;
+  --on-accent: #08131f;   /* accent 채움 위 텍스트 (밝은 accent → 어두운 글자) */
   --radius: 12px;
   --side-w: 268px;
   font-synthesis: none;
+  color-scheme: dark;
+}
+
+/* ---------- Light theme (토글 · data-theme="light") ---------- */
+:root[data-theme="light"] {
+  --bg: #f6f8fb;
+  --bg-elev: #eef1f6;
+  --bg-card: #ffffff;
+  --line: #d3dae4;
+  --line-soft: #e5e9f0;
+  --txt: #16202f;
+  --txt-dim: #4b586c;
+  --txt-faint: #7a8698;
+  --accent: #0d9488;      /* 더 깊은 teal — 라이트 배경에서 링크·텍스트 가독 */
+  --accent-2: #0369a1;
+  --warn: #b45309;
+  --open: #15803d;
+  --prop: #be185d;
+  --neu: #64748b;
+  --compute: #7c3aed;
+  --memory: #0369a1;
+  --interconnect: #0d9488;
+  --power: #b45309;
+  --on-accent: #ffffff;   /* 라이트에선 accent가 중간톤 → 흰 글자 */
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -30,6 +56,7 @@ body {
   font-family: -apple-system, "Segoe UI", "Malgun Gothic", Roboto, sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  transition: background .18s ease, color .18s ease;
 }
 a { color: var(--accent-2); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -137,21 +164,61 @@ a:hover { text-decoration: underline; }
   background: var(--bg-elev); color: var(--txt-faint); }
 
 /* ---------- Insight cards ---------- */
-.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 15px; }
-.icard { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
-.icard .ktag { font-size: 10px; text-transform: uppercase; letter-spacing: .6px; padding: 2px 8px;
-  border-radius: 20px; color: var(--bg); font-weight: 700; }
-.icard .ktag.thesis { background: var(--accent); }
-.icard .ktag[data-k="why-now"] { background: var(--accent-2); }
-.icard .ktag[data-k="cross-link"] { background: var(--open); }
-.icard .ktag[data-k="hype-watch"] { background: var(--warn); }
-.icard h3 { font-size: 16px; margin: 10px 0 8px; }
-.icard .ibody { font-size: 13px; color: var(--txt-dim); }
-.icard .iplayers { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.icard { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 18px 16px; border-top: 3px solid var(--k-color, var(--accent)); display: flex; flex-direction: column; }
+.icard[data-k="thesis"] { --k-color: var(--accent); }
+.icard[data-k="why-now"] { --k-color: var(--accent-2); }
+.icard[data-k="cross-link"] { --k-color: var(--open); }
+.icard[data-k="hype-watch"] { --k-color: var(--warn); }
+.icard .icard-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.icard .ktag { font-size: 10.5px; letter-spacing: .2px; padding: 2px 9px; border-radius: 20px;
+  color: var(--on-accent); font-weight: 700; background: var(--k-color); }
+.icard .wtag { font-size: 9.5px; text-transform: uppercase; letter-spacing: .5px; padding: 1px 7px;
+  border-radius: 20px; border: 1px solid var(--line); color: var(--txt-faint); }
+.icard h3 { font-size: 16.5px; margin: 11px 0 0; line-height: 1.35; letter-spacing: -.2px; }
+.icard .ihook { font-size: 13.5px; font-weight: 600; color: var(--txt); margin: 9px 0 0;
+  padding-left: 11px; border-left: 3px solid var(--k-color); }
+.icard .ihook strong { color: var(--k-color); }
+.icard .ifig { margin: 14px 0 2px; }
+.icard .ipoints { margin: 12px 0 0; padding: 0; list-style: none; }
+.icard .ipoints li { position: relative; padding: 4px 0 4px 15px; font-size: 12.5px; color: var(--txt-dim); }
+.icard .ipoints li::before { content: "▸"; position: absolute; left: 0; color: var(--k-color); font-size: 10px; top: 6px; }
+.icard .ipoints li strong { color: var(--txt); font-weight: 600; }
+.icard .iplayers { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
 .icard .iplayers span { font-size: 10.5px; background: var(--bg-elev); border: 1px solid var(--line-soft);
   padding: 1px 7px; border-radius: 5px; color: var(--txt-dim); }
 .icard .ilinks { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; }
-.icard .isrc { margin-top: 10px; font-size: 10.5px; color: var(--txt-faint); border-top: 1px solid var(--line-soft); padding-top: 8px; }
+.icard .isrc { margin-top: auto; padding-top: 10px; font-size: 10.5px; color: var(--txt-faint); }
+.icard .isrc { border-top: 1px solid var(--line-soft); margin-top: 12px; }
+
+/* ---------- Figures (무의존 인라인 SVG 도식) ---------- */
+.fig { width: 100%; }
+.fig svg { width: 100%; height: auto; display: block; }
+.fig figcaption { font-size: 11px; color: var(--txt-faint); text-align: center; margin-top: 6px; }
+.fig .f-card { fill: var(--bg-elev); stroke: var(--line); }
+.fig .f-line { stroke: var(--line); fill: none; }
+.fig .f-dash { stroke: var(--line); fill: none; stroke-dasharray: 4 4; }
+.fig .f-txt { fill: var(--txt); font-family: -apple-system, "Segoe UI", sans-serif; }
+.fig .f-dim { fill: var(--txt-dim); font-family: -apple-system, "Segoe UI", sans-serif; }
+.fig .f-faint { fill: var(--txt-faint); font-family: -apple-system, "Segoe UI", sans-serif; }
+.fig .f-open  { fill: var(--open); }   .fig .s-open  { stroke: var(--open); }
+.fig .f-prop  { fill: var(--prop); }   .fig .s-prop  { stroke: var(--prop); }
+.fig .f-acc   { fill: var(--accent); } .fig .s-acc   { stroke: var(--accent); }
+.fig .f-acc2  { fill: var(--accent-2); }
+.fig .f-mem   { fill: var(--memory); }
+.fig .f-warn  { fill: var(--warn); }
+.fig .f-on    { fill: var(--on-accent); }
+.fig .chip { fill: color-mix(in srgb, var(--accent) 16%, var(--bg-card)); stroke: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* chapter 안 도식은 살짝 여백 */
+.chapter .fig { margin: 18px 0; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+
+/* ---------- Theme toggle ---------- */
+#themeToggle { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px;
+  background: var(--bg-card); color: var(--txt-dim); border: 1px solid var(--line); border-radius: 8px;
+  padding: 5px 10px; font-size: 11.5px; cursor: pointer; width: 100%; justify-content: center; }
+#themeToggle:hover { color: var(--txt); border-color: var(--accent); }
 
 /* ---------- Timeline ---------- */
 .timeline { position: relative; margin-left: 12px; padding-left: 26px; border-left: 2px solid var(--line); }

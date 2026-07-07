@@ -1,6 +1,6 @@
 {
   "title": "플레이어 지도",
-  "thesis": "개방 표준(UCIe·CXL·UALink·UEC) vs 독자(NVIDIA NVLink) 전쟁. NVIDIA는 스케일업을 독자로 묶어 해자를 쌓고, Marvell·Broadcom·스타트업은 하이퍼스케일러 커스텀 실리콘을 개방 표준으로 무장시켜 대항한다. 누가 이 구도에서 이기나 = J↔K(투자) 직결. 두 진영 모두 바닥은 SerDes/SI.",
+  "thesis": "개방 표준(UCIe·CXL·UALink·UEC) vs 독자(NVIDIA NVLink) 전쟁. NVIDIA는 스케일업을 독자로 묶어 해자를 쌓고, Marvell·Broadcom·스타트업은 하이퍼스케일러 커스텀 실리콘을 개방 표준으로 무장시켜 대항한다. 누가 이 구도에서 이기나가 곧 투자 관전 포인트다. 두 진영 모두 바닥은 SerDes/SI.",
   "legend": {
     "open": "개방 표준 진영 (UCIe·CXL·UALink·UEC)",
     "proprietary": "독자·수직통합 진영",

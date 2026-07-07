@@ -23,8 +23,9 @@
         { "id": "cxl-pcie", "label": "기반 · PCIe와 레이어", "type": "chapter", "level": "基", "src": "cxl/pcie-layers.md" },
         { "id": "cxl-L2", "label": "L2 · 작동원리", "type": "chapter", "level": "L2", "src": "cxl/L2-mechanism.md" },
         { "id": "cxl-nvlink", "label": "심화 · CXL vs NVLink", "type": "chapter", "level": "vs", "src": "cxl/vs-nvlink.md" },
-        { "id": "cxl-L3", "label": "L3 · 설계감", "type": "chapter", "level": "L3", "status": "planned" },
-        { "id": "cxl-L4", "label": "L4 · 핸즈온", "type": "chapter", "level": "L4", "status": "planned" }
+        { "id": "cxl-standard", "label": "표준 · 공식 자료", "type": "chapter", "level": "표준", "src": "cxl/standard.md" },
+        { "id": "cxl-L3", "label": "L3 · 설계감", "type": "chapter", "level": "L3", "src": "cxl/L3-design.md" },
+        { "id": "cxl-L4", "label": "L4 · 핸즈온", "type": "chapter", "level": "L4", "src": "cxl/L4-handson.md" }
       ]
     },
     {

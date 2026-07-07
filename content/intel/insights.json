@@ -1,46 +1,66 @@
 {
   "title": "인사이트 카드",
-  "subtitle": "기술 → NPU 함의 → 투자 크로스링크 · why-now 인과 · 하이프 워치",
+  "subtitle": "한눈에 보는 핵심 판단 — 기술 흐름이 NPU·투자 구도에 무엇을 뜻하는가",
   "cards": [
     {
       "id": "ins-standards-war",
-      "title": "개방 표준 vs 독자 — 인터커넥트 표준 전쟁",
+      "title": "인터커넥트 표준 전쟁 — 개방 진영 대 NVIDIA",
       "wall": "interconnect",
       "kind": "thesis",
-      "body": "NVIDIA는 GPU 스케일업을 NVLink(독자)로 묶어 해자를 만든다. 이에 맞서 Marvell·Broadcom·스타트업은 하이퍼스케일러 커스텀 실리콘을 개방 표준(UCIe·CXL·UALink·UEC)으로 무장시킨다. NVLink Fusion으로 NVIDIA가 C2C를 커스텀에 부분 개방한 것도 이 압력의 산물. 누가 이 구도에서 이기나 = J↔K(투자) 직결.",
+      "hook": "NVIDIA는 **NVLink로 GPU를 묶어 해자**를 쌓고, 나머지 업계는 **층마다 개방 표준**으로 대항한다.",
+      "figure": "standards-war",
+      "points": [
+        "**개방 진영** — CXL(메모리) · UALink(GPU 스케일업) · UEC(스케일아웃) · UCIe(칩렛). 각 층을 다벤더 표준으로 커버",
+        "**독자 진영** — NVIDIA가 NVLink·NVSwitch로 수직 통합. 성능·통합은 앞서지만 **생태계 종속**이 대가",
+        "**NVLink Fusion(2025)** — NVIDIA가 커스텀 CPU·가속기에 C2C를 부분 개방. 개방 압력에 대한 방어수",
+        "관전 포인트 — 하이퍼스케일러 커스텀 실리콘(Marvell·Broadcom)이 **어느 진영에 실리는가**"
+      ],
       "players": ["NVIDIA", "Marvell", "Broadcom", "AMD", "Microsoft", "Meta"],
       "links": [
         { "label": "플레이어 지도", "href": "#/player-map" },
-        { "label": "병목 지도 · interconnect", "href": "#/bottleneck-map" }
+        { "label": "CXL vs NVLink 심화", "href": "#/cxl-nvlink" }
       ],
-      "source": { "label": "업계 상식 (semi-lab 종합)", "url": "", "tier": "synthesis" },
+      "source": { "label": "semi-lab 분석 (업계 공개정보 종합)", "url": "", "tier": "synthesis" },
       "date": "2026-06-30"
     },
     {
       "id": "ins-cxl-memory-front",
-      "title": "CXL의 1차 전장은 GPU가 아니라 메모리 풀링이다",
+      "title": "CXL의 1차 전장은 GPU가 아니라 메모리다",
       "wall": "memory",
       "kind": "why-now",
-      "body": "LLM이 메모리 용량·대역폭 바운드 → GPU/서버당 HBM·DDR 부족 + 스트랜디드 DRAM → Type 3 메모리 확장기/풀링이 CXL의 첫 양산 물결. coherence 부담이 적은 Type 3(.io+.mem)이 먼저, Type 2(GPU coherent)는 늦게. CXL을 NVLink와 같은 칸에 놓으면 오독 — CXL은 CPU측 메모리 벽을 친다.",
+      "hook": "**CXL을 NVLink와 같은 칸에 놓으면 오독**이다 — CXL이 치는 건 CPU 쪽 메모리 벽.",
+      "figure": "cxl-pooling",
+      "points": [
+        "**왜 지금** — LLM이 메모리 용량·대역폭에 묶인다 → 노드당 HBM·DDR 부족 + 남는 DRAM 스트랜딩",
+        "**첫 물결 = Type 3**(메모리 확장·풀링) — `.cache`가 없어 코히런시 부담이 낮다 → 먼저 양산",
+        "**Type 2**(GPU coherent)는 bias·검증 복잡도로 더 늦게 도착",
+        "실물로 잡기 — Astera Leo 컨트롤러, 삼성·Micron CMM 모듈(E3.S 폼팩터)"
+      ],
       "players": ["Astera Labs", "Marvell", "Samsung", "Micron", "Panmnesia"],
       "links": [
         { "label": "CXL深 L1 · 인지", "href": "#/cxl-L1" },
         { "label": "CXL深 L2 · Type 1/2/3", "href": "#/cxl-L2" }
       ],
-      "source": { "label": "업계 상식 (semi-lab 종합)", "url": "", "tier": "synthesis" },
+      "source": { "label": "semi-lab 분석 (업계 공개정보 종합)", "url": "", "tier": "synthesis" },
       "date": "2026-06-30"
     },
     {
       "id": "ins-serdes-floor",
-      "title": "SerDes/SI가 모든 길의 공통 바닥 — 전이 레버리지",
+      "title": "SerDes / SI — 모든 길의 공통 바닥",
       "wall": "interconnect",
       "kind": "cross-link",
-      "body": "CXL PHY·UCIe D2D·co-packaged optics가 모두 고속 SerDes/시그널 인테그리티 위에 선다. 한 곳을 깊게 파면 인터커넥트·D2D·광으로 전이 → 1차 깊이 후보로 레버리지가 가장 크다. Nick의 20년 RTL/SI 직관이 그대로 깊이로 전환되는 지점.",
+      "hook": "**한 곳을 깊게 파면 인터커넥트·칩렛·광으로 전이**된다 — 깊이 레버리지가 가장 큰 지점.",
+      "figure": "serdes-floor",
+      "points": [
+        "CXL PHY · UCIe D2D · co-packaged optics가 **전부 고속 SerDes / 시그널 인테그리티 위**에 선다",
+        "그래서 1차 깊이 후보로 레버리지 최대 — 한 번 배운 게 **세 방향으로 전이**",
+        "**Nick의 20년 RTL/SI 직관이 그대로 깊이로 전환**되는 층"
+      ],
       "players": ["Synopsys", "Cadence", "Alphawave", "Marvell"],
       "links": [
         { "label": "병목 지도 · interconnect", "href": "#/bottleneck-map" }
       ],
-      "source": { "label": "업계 상식 (semi-lab 종합)", "url": "", "tier": "synthesis" },
+      "source": { "label": "semi-lab 분석 (업계 공개정보 종합)", "url": "", "tier": "synthesis" },
       "date": "2026-06-30"
     }
   ]
